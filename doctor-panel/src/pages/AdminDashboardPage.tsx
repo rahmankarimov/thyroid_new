@@ -28,7 +28,6 @@ import {
 
 export function AdminDashboardPage() {
   const [stats, setStats] = useState<AdminStats | null>(null);
-  const [activities, setActivities] = useState<DoctorActivity[]>([]);
   const [analysis, setAnalysis] = useState<AllocationAnalysis | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
@@ -54,13 +53,11 @@ export function AdminDashboardPage() {
 
   const loadAll = useCallback(async () => {
     try {
-      const [s, a, al] = await Promise.all([
+      const [s, al] = await Promise.all([
         adminService.getStats(),
-        adminService.getDoctorActivity(),
         adminService.getAllocationAnalysis(),
       ]);
       setStats(s);
-      setActivities(a);
       setAnalysis(al);
     } catch (err) {
       console.error(err);
@@ -91,13 +88,11 @@ export function AdminDashboardPage() {
     try {
       const al = await adminService.runFullSimulation();
       setAnalysis(al);
-      const [s, a, test4] = await Promise.all([
+      const [s, test4] = await Promise.all([
         adminService.getStats(),
-        adminService.getDoctorActivity(),
         adminService.verifyFourthClinician(),
       ]);
       setStats(s);
-      setActivities(a);
       setFourthTestResult(test4);
     } catch (err: any) {
       alert(err?.message || "Simulation failed.");
@@ -112,12 +107,8 @@ export function AdminDashboardPage() {
       const al = await adminService.resetQueue();
       setAnalysis(al);
       setFourthTestResult(null);
-      const [s, a] = await Promise.all([
-        adminService.getStats(),
-        adminService.getDoctorActivity(),
-      ]);
+      const s = await adminService.getStats();
       setStats(s);
-      setActivities(a);
     } catch (err: any) {
       alert(err?.message || "Reset failed.");
     } finally {
