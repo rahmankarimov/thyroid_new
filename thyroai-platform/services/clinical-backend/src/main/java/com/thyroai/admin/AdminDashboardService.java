@@ -515,7 +515,7 @@ public class AdminDashboardService {
         entityManager.flush();
     }
 
-    public AllocationAnalysisDTO runFullFiveClinicianSimulation() {
+    public void runFullFiveClinicianSimulation() {
         // Clear previous state in independent transactions
         tiradsResultRepository.deleteAllInBatch();
         reservationRepository.deleteAllInBatch();
@@ -582,8 +582,6 @@ public class AdminDashboardService {
         } finally {
             SecurityContextHolder.getContext().setAuthentication(originalAuth);
         }
-
-        return getAllocationAnalysis();
     }
 
     private void setSecurityUser(User user) {

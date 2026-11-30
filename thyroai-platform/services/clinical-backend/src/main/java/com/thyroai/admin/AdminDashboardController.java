@@ -43,7 +43,8 @@ public class AdminDashboardController {
 
     @PostMapping("/run-simulation")
     public ResponseEntity<ApiResponse<AllocationAnalysisDTO>> runFullSimulation() {
-        return ResponseEntity.ok(ApiResponse.ok(service.runFullFiveClinicianSimulation()));
+        service.runFullFiveClinicianSimulation();
+        return ResponseEntity.ok(ApiResponse.ok(service.getAllocationAnalysis()));
     }
 
     @PostMapping("/reset-queue")

@@ -273,7 +273,7 @@ export function AdminDashboardPage() {
           </div>
           <div style={{ fontSize: 30, fontWeight: 800, color: "var(--text-primary)" }}>{analysis?.totalImages ?? stats?.totalImages ?? 0}</div>
           <div style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 4 }}>
-            {analysis?.commonPoolImages ?? 10} Common Pool ($I_0$) + {analysis?.mainPoolImages ?? 40} Main Pool ($I_M$)
+            {analysis?.commonPoolImages ?? 10} Common Pool (I₀) + {analysis?.mainPoolImages ?? 40} Main Pool (Iₘ)
           </div>
         </div>
 
@@ -297,7 +297,7 @@ export function AdminDashboardPage() {
           </div>
           <div style={{ fontSize: 30, fontWeight: 800, color: "var(--text-primary)" }}>{analysis?.totalAnnotations ?? 0}</div>
           <div style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 4 }}>
-            $I_0$: {analysis?.commonPoolAnnotations ?? 0} rəy • $I_M$: {analysis?.mainPoolAnnotations ?? 0} / {(analysis?.mainPoolImages ?? 40) * 3} rəy
+            I₀: {analysis?.commonPoolAnnotations ?? 0} rəy • Iₘ: {analysis?.mainPoolAnnotations ?? 0} / {(analysis?.mainPoolImages ?? 40) * 3} rəy
           </div>
         </div>
 
@@ -316,7 +316,7 @@ export function AdminDashboardPage() {
             {analysis?.fourthClinicianViolations === 0 ? "0 Pozuntu (Qorunur ✓)" : `${analysis?.fourthClinicianViolations} Pozuntu!`}
           </div>
           <div style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 4 }}>
-            Əsas setdə heç bir şəkil 3-dən artıq həkimə verilmir ($|A(i)| \le 3$)
+            Əsas setdə heç bir şəkil 3-dən artıq həkimə verilmir (|A(i)| ≤ 3)
           </div>
         </div>
       </div>
@@ -459,7 +459,7 @@ export function AdminDashboardPage() {
         <div className="soft-card" style={{ padding: 24, marginBottom: 24 }}>
           <h2 style={{ fontSize: 17, fontWeight: 800, margin: "0 0 16px", color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
             <Layers size={19} color="var(--accent-blue)" />
-            Hovuz və Batch-lər üzrə Paylanma Analizi ($I_0$ və $B_1 - B_4$)
+            Hovuz və Batch-lər üzrə Paylanma Analizi (I₀ və B₁ – B₄)
           </h2>
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -468,10 +468,10 @@ export function AdminDashboardPage() {
                   <th style={{ padding: "10px 8px" }}>Batch / Hovuz</th>
                   <th style={{ padding: "10px 8px" }}>Şəkil Sayı</th>
                   <th style={{ padding: "10px 8px" }}>Tamamlanmış (3/3)</th>
-                  <th style={{ padding: "10px 8px" }}>2 Rəyli ($a=2$)</th>
-                  <th style={{ padding: "10px 8px" }}>1 Rəyli ($a=1$)</th>
-                  <th style={{ padding: "10px 8px" }}>Toxunulmamış ($a=0$)</th>
-                  <th style={{ padding: "10px 8px" }}>Aktiv Rezerv ($r$)</th>
+                  <th style={{ padding: "10px 8px" }}>2 Rəyli (a = 2)</th>
+                  <th style={{ padding: "10px 8px" }}>1 Rəyli (a = 1)</th>
+                  <th style={{ padding: "10px 8px" }}>Toxunulmamış (a = 0)</th>
+                  <th style={{ padding: "10px 8px" }}>Aktiv Rezerv r(i)</th>
                   <th style={{ padding: "10px 8px" }}>Ümumi Rəy</th>
                 </tr>
               </thead>
@@ -517,10 +517,10 @@ export function AdminDashboardPage() {
                 <thead>
                   <tr style={{ borderBottom: "2px solid var(--border)", textAlign: "left", color: "var(--text-secondary)" }}>
                     <th style={{ padding: "10px 6px" }}>Həkim</th>
-                    <th style={{ padding: "10px 6px" }}>$I_0$ (Common)</th>
-                    <th style={{ padding: "10px 6px" }}>$I_M$ (Əsas)</th>
+                    <th style={{ padding: "10px 6px" }}>I₀ (Common)</th>
+                    <th style={{ padding: "10px 6px" }}>Iₘ (Əsas)</th>
                     <th style={{ padding: "10px 6px" }}>Cəmi</th>
-                    <th style={{ padding: "10px 6px" }}>Cari Batch $b(c)$</th>
+                    <th style={{ padding: "10px 6px" }}>Cari Batch b(c)</th>
                     <th style={{ padding: "10px 6px" }}>Aktiv / Expired Rezerv</th>
                   </tr>
                 </thead>
@@ -583,16 +583,16 @@ export function AdminDashboardPage() {
             <div>
               <h2 style={{ fontSize: 16, fontWeight: 800, margin: "0 0 10px", color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
                 <GitBranch size={18} color="var(--accent-blue)" />
-                Üçlük Balansı $T(c, x, y)$ — Əsas Hovuz ($I_M$)
+                Üçlük Balansı T(c, x, y) — Əsas Hovuz (Iₘ)
               </h2>
               {analysis.tripletBalance.length === 0 ? (
                 <div style={{ fontSize: 13, color: "var(--text-secondary)" }}>Hələ 3-lü tamamlanmış əsas şəkil yoxdur.</div>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   {analysis.tripletBalance.map((t, idx) => (
-                    <div key={idx} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--bg-muted)", padding: "8px 12px", borderRadius: 8, fontSize: 13 }}>
+                    <div key={idx} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, background: "var(--bg-muted)", padding: "8px 12px", borderRadius: 8, fontSize: 13 }}>
                       <span style={{ fontWeight: 600, color: "var(--text-primary)" }}>{t.label}</span>
-                      <span style={{ fontWeight: 800, color: "var(--accent-blue)" }}>{t.count} şəkil</span>
+                      <span style={{ fontWeight: 800, color: "var(--accent-blue)", whiteSpace: "nowrap" }}>{t.count} şəkil</span>
                     </div>
                   ))}
                 </div>
@@ -601,16 +601,16 @@ export function AdminDashboardPage() {
 
             <div style={{ borderTop: "1px solid var(--border)", paddingTop: 14 }}>
               <h3 style={{ fontSize: 14, fontWeight: 800, margin: "0 0 10px", color: "var(--text-secondary)" }}>
-                Cütlük Tezliyi $P(c, x)$ — Əsas Hovuz ($I_M$)
+                Cütlük Tezliyi P(c, x) — Əsas Hovuz (Iₘ)
               </h3>
               {analysis.pairwiseBalance.length === 0 ? (
                 <div style={{ fontSize: 13, color: "var(--text-secondary)" }}>Hələ ortaq qiymətləndirilmiş əsas şəkil yoxdur.</div>
               ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                   {analysis.pairwiseBalance.map((p, idx) => (
-                    <div key={idx} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--bg-muted)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
+                    <div key={idx} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, background: "var(--bg-muted)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
                       <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>{p.label}</span>
-                      <span style={{ fontWeight: 700, color: "var(--text-secondary)" }}>{p.count}</span>
+                      <span style={{ fontWeight: 700, color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{p.count} şəkil</span>
                     </div>
                   ))}
                 </div>
