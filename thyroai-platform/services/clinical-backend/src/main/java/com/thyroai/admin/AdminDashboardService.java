@@ -2,7 +2,7 @@ package com.thyroai.admin;
 
 import com.thyroai.admin.dto.*;
 import com.thyroai.admin.dto.AllocationAnalysisDTO.*;
-import com.thyroai.common.UserRole;
+import com.thyroai.user.UserRole;
 import com.thyroai.examination.Examination;
 import com.thyroai.examination.ExaminationRepository;
 import com.thyroai.ratingqueue.ImageReservation;
