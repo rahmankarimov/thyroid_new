@@ -508,16 +508,23 @@ public class AdminDashboardService {
 
     @Transactional
     public void resetTestQueue() {
-        entityManager.createNativeQuery("DELETE FROM tirads_results").executeUpdate();
-        entityManager.createNativeQuery("DELETE FROM image_reservations").executeUpdate();
+        tiradsResultRepository.deleteAllInBatch();
+        reservationRepository.deleteAllInBatch();
         entityManager.createNativeQuery("DELETE FROM clinician_batch_progress").executeUpdate();
         entityManager.createNativeQuery("UPDATE examinations SET status = 'PENDING_REVIEW'").executeUpdate();
         entityManager.flush();
     }
 
-    @Transactional
     public AllocationAnalysisDTO runFullFiveClinicianSimulation() {
-        resetTestQueue();
+        // Clear previous state in independent transactions
+        tiradsResultRepository.deleteAllInBatch();
+        reservationRepository.deleteAllInBatch();
+        reservationRepository.clearAllBatchProgress();
+        List<Examination> all = examinationRepository.findAll();
+        for (Examination e : all) {
+            e.setStatus("PENDING_REVIEW");
+        }
+        examinationRepository.saveAllAndFlush(all);
 
         Authentication originalAuth = SecurityContextHolder.getContext().getAuthentication();
         try {
@@ -539,13 +546,12 @@ public class AdminDashboardService {
             allocateAndSubmitForUser(david, 2);
             setSecurityUser(david);
             QueueNextResponse davidAbandoned = ratingQueueService.getNextRandomExaminationId(false);
-            entityManager.createNativeQuery(
-                    "UPDATE image_reservations SET status = 'EXPIRED', expires_at = NOW() - INTERVAL '1 minute' " +
-                    "WHERE examination_id = :examId AND clinician_id = :docId AND status = 'ACTIVE'")
-                    .setParameter("examId", davidAbandoned.getExamId())
-                    .setParameter("docId", david.getId())
-                    .executeUpdate();
-            entityManager.flush();
+            List<ImageReservation> davidActive = reservationRepository.findActiveByExamAndClinician(davidAbandoned.getExamId(), david.getId());
+            for (ImageReservation r : davidActive) {
+                r.setStatus("EXPIRED");
+                r.setExpiresAt(LocalDateTime.now().minusMinutes(1));
+                reservationRepository.saveAndFlush(r);
+            }
 
             // Alice (fast) completes Batch 1 and advances to Batch 2 while Bob & Charlie work in Batch 1
             for (int k = 0; k < 12; k++) {

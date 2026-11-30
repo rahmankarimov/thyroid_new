@@ -28,4 +28,9 @@ public interface ImageReservationRepository extends JpaRepository<ImageReservati
     @Modifying
     @Query("UPDATE ImageReservation r SET r.status = 'RELEASED' WHERE r.clinicianId = :clinicianId AND r.status = 'ACTIVE'")
     int releaseActiveByClinician(@Param("clinicianId") UUID clinicianId);
+
+    @Modifying
+    @org.springframework.transaction.annotation.Transactional
+    @Query(value = "DELETE FROM clinician_batch_progress", nativeQuery = true)
+    void clearAllBatchProgress();
 }
