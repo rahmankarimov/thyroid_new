@@ -1,15 +1,13 @@
 package com.thyroai.admin;
 
-import com.thyroai.admin.dto.AdminStatsDTO;
-import com.thyroai.admin.dto.DoctorActivityDTO;
+import com.thyroai.admin.dto.*;
 import com.thyroai.common.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/admin/dashboard")
@@ -29,7 +27,28 @@ public class AdminDashboardController {
     }
 
     @GetMapping("/doctor-activity/{doctorId}/ratings")
-    public ResponseEntity<ApiResponse<List<com.thyroai.admin.dto.AdminDoctorRatingDTO>>> getDoctorRatings(@org.springframework.web.bind.annotation.PathVariable java.util.UUID doctorId) {
+    public ResponseEntity<ApiResponse<List<AdminDoctorRatingDTO>>> getDoctorRatings(@PathVariable UUID doctorId) {
         return ResponseEntity.ok(ApiResponse.ok(service.getDoctorRatings(doctorId)));
+    }
+
+    @GetMapping("/allocation-analysis")
+    public ResponseEntity<ApiResponse<AllocationAnalysisDTO>> getAllocationAnalysis() {
+        return ResponseEntity.ok(ApiResponse.ok(service.getAllocationAnalysis()));
+    }
+
+    @PostMapping("/verify-fourth-clinician")
+    public ResponseEntity<ApiResponse<FourthClinicianTestResultDTO>> verifyFourthClinician() {
+        return ResponseEntity.ok(ApiResponse.ok(service.verifyFourthClinicianGuard()));
+    }
+
+    @PostMapping("/run-simulation")
+    public ResponseEntity<ApiResponse<AllocationAnalysisDTO>> runFullSimulation() {
+        return ResponseEntity.ok(ApiResponse.ok(service.runFullFiveClinicianSimulation()));
+    }
+
+    @PostMapping("/reset-queue")
+    public ResponseEntity<ApiResponse<AllocationAnalysisDTO>> resetTestQueue() {
+        service.resetTestQueue();
+        return ResponseEntity.ok(ApiResponse.ok(service.getAllocationAnalysis()));
     }
 }
